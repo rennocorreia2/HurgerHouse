@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burger House</title>
+<meta name="description" content="Hamburgueria artesanal: cardápio, combos e pedidos.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Poppins:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+:root{--primary:#D85000;--bright:#F04420;--deep:#F07810;--dark:#300F08;--choc:#401408;--cream:#F5D0A5;--cream-l:#FFF3E7;--beige:#F0C8A0;--gold:#D9A65A;--black:#200A05;--muted:#80604C;--hover:#FF7624;--active:#A83A08;--focus:#FFC078;--h:"Poppins",sans-serif;--b:"Inter",sans-serif}
+.page{font-family:var(--b);color:var(--black);background:var(--cream-l);font-size:16px;line-height:1.5}
+.page *{box-sizing:border-box}
+.page a{color:inherit;text-decoration:none}
+.page :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.container{width:min(100% - 40px,1280px);margin-inline:auto}
+.section{padding-block:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 24px;border-radius:12px;background:var(--bright);color:var(--black);font:700 14px/1 var(--h);box-shadow:0 5px 14px rgba(32,10,5,.22);transition:background .2s,transform .2s}
+.btn:hover{background:var(--hover);transform:translateY(-2px)}
+.btn:active{background:var(--active);color:#fff;transform:none}
+.btn--dark{background:var(--dark);color:#fff}
+.btn--outline{background:transparent;color:#fff;box-shadow:none;border:2px solid var(--deep)}
+.label{font:600 12px/1.2 var(--h);letter-spacing:.3px;text-transform:uppercase}
+.h2{font:800 40px/1.1 var(--h);letter-spacing:-.8px;margin:8px 0 0}
+.site-header{background:var(--dark);color:#fff;position:sticky;top:0;z-index:5}
+.site-header__in{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:24px}
+.site-header__logo{font:800 24px/1 var(--h);letter-spacing:-.5px}
+.site-header__logo span{color:var(--deep)}
+.site-header__navigation{display:flex;gap:8px}
+.site-header__navigation a{padding:12px 16px;font:600 14px/1 var(--h);border-radius:8px}
+.site-header__navigation a:hover{color:var(--focus)}
+.hero{background:var(--primary);color:#fff;position:relative}
+.hero__in{min-height:600px;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:32px;padding-block:48px 96px}
+.hero__title{font:800 56px/.98 var(--h);letter-spacing:-1.5px;margin:12px 0 20px}
+.hero__title em{font-style:normal;color:var(--dark)}
+.hero__description{font-size:18px;color:var(--black);max-width:460px;margin:0 0 28px}
+.hero__actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero__image{display:flex;justify-content:center}
+.burger{width:min(440px,92%);filter:drop-shadow(0 24px 24px rgba(32,10,5,.45))}
+.burger i{display:block}
+.burger .b1{height:150px;border-radius:220px 220px 36px 36px;background:linear-gradient(#F07810,#D9A65A)}
+.burger .b2{height:30px;margin:-8px -14px 0;border-radius:30px;background:#39834B}
+.burger .b3{height:26px;margin:-6px -4px 0;border-radius:14px;background:#C93624}
+.burger .b4{height:34px;margin:-8px -18px 0;border-radius:6px 6px 40px 40px;background:#FF9A35}
+.burger .b5{height:66px;margin:-10px -6px 0;border-radius:34px;background:var(--choc)}
+.burger .b6{height:64px;margin:-8px 0 0;border-radius:12px 12px 44px 44px;background:#D9A65A}
+.wave{display:block;position:absolute;left:0;bottom:-1px;width:100%;height:64px}
+.benefits{background:var(--cream-l)}
+.benefits__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.benefit{display:flex;gap:16px;align-items:flex-start}
+.benefit__icon{flex:none;width:56px;height:56px;border-radius:12px;background:var(--primary);display:grid;place-items:center}
+.benefit__title{font:700 20px/1.3 var(--h);margin:0 0 4px}
+.benefit__text{margin:0;font-size:14px;color:var(--muted)}
+.menu{background:var(--cream)}
+.menu__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+.menu__head .label{color:var(--active)}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product-card{background:var(--cream-l);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(32,10,5,.18);display:flex;flex-direction:column}
+.product-card__image{aspect-ratio:4/3;background:linear-gradient(135deg,var(--choc),var(--dark));display:grid;place-items:center;color:var(--gold);font:600 12px/1.2 var(--h);letter-spacing:.3px;text-transform:uppercase}
+.product-card__body{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.product-card__title{font:800 24px/1.1 var(--h);letter-spacing:-.5px;margin:0}
+.product-card__desc{margin:0;font-size:14px;color:var(--muted);flex:1}
+.product-card__foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
+.product-card__price{font:800 32px/1 var(--h);color:var(--active)}
+.badge{align-self:flex-start;background:var(--bright);color:var(--black);padding:4px 10px;border-radius:6px;font:600 12px/1.2 var(--h)}
+.combos{background:var(--dark);color:#fff}
+.combos .label{color:var(--deep)}
+.combos__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.combo{background:var(--choc);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px;border:1px solid rgba(217,166,90,.3)}
+.combo__title{font:800 30px/1.1 var(--h);letter-spacing:-.8px;margin:0}
+.combo__items{margin:0;padding:0;list-style:none;color:var(--cream);font-size:14px;flex:1}
+.combo__price{font:800 32px/1 var(--h);color:var(--deep)}
+.combo--hot{background:var(--primary)}
+.combo--hot .combo__items{color:var(--black)}
+.combo--hot .combo__price{color:#fff}
+.reviews{background:var(--cream-l)}
+.reviews__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.review{background:#fff;border-radius:18px;padding:28px;box-shadow:0 8px 24px rgba(32,10,5,.12)}
+.review__stars{color:var(--primary);font-size:20px;letter-spacing:2px}
+.review__text{margin:12px 0 16px}
+.review__name{font:700 14px/1.2 var(--h);color:var(--muted)}
+.contact{background:var(--primary);color:#fff}
+.contact__in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.contact__list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px;color:var(--black)}
+.contact__list strong{font-family:var(--h);display:block;color:#fff}
+.contact__map{aspect-ratio:4/3;border-radius:18px;background:var(--dark);display:grid;place-items:center;color:var(--gold);font:600 12px/1.2 var(--h);letter-spacing:.3px;text-transform:uppercase;box-shadow:0 12px 40px rgba(32,10,5,.3)}
+.footer{background:var(--black);color:var(--off,#F5F0E8);padding-block:40px}
+.footer__in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;font-size:14px}
+@media (max-width:1023px){.hero__in,.contact__in{grid-template-columns:1fr}.products-grid,.combos__grid,.reviews__grid,.benefits__grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:767px){.site-header__navigation{display:none}}
+@media (max-width:600px){.hero__in{text-align:center}.hero__actions{justify-content:center}.hero__description{margin-inline:auto}.hero__title{font-size:38px}.h2{font-size:30px}.section{padding-block:48px}.container{width:calc(100% - 32px)}.products-grid,.combos__grid,.reviews__grid,.benefits__grid{grid-template-columns:1fr}.product-card__price,.combo__price{font-size:26px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="site-header"><div class="container site-header__in">
+<a class="site-header__logo" href="#topo">BURGER<span>HOUSE</span></a>
+<nav class="site-header__navigation" aria-label="Principal"><a href="#cardapio">Cardápio</a><a href="#combos">Combos</a><a href="#avaliacoes">Avaliações</a><a href="#contato">Contato</a></nav>
+<a class="btn" href="#cardapio">Fazer pedido</a>
+</div></header>
+
+<section class="hero" id="topo"><div class="container hero__in">
+<div class="hero__text">
+<span class="label">Hamburgueria artesanal</span>
+<h1 class="hero__title">O burger que você <em>desejava</em> pedir hoje.</h1>
+<p class="hero__description">Pão dourado, carne grelhada na hora e queijo derretido. Peça pelo site e receba quentinho.</p>
+<div class="hero__actions"><a class="btn btn--dark" href="#cardapio">Ver cardápio</a><a class="btn btn--outline" href="#combos">Ver combos</a></div>
+</div>
+<div class="hero__image"><img class="burger" src="images/burger.png" alt="Hambúrguer com queijo cheddar derretido, carne grelhada, alface, tomate e cebola roxa" width="589" height="594" style="height:auto;display:block"></div>
+</div>
+<svg class="wave" viewBox="0 0 1440 64" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C240 90 480 0 720 32 C960 64 1200 8 1440 36 L1440 64 L0 64Z" fill="#FFF3E7"></path></svg>
+</section>
+
+<section class="section benefits"><div class="container benefits__grid">
+<div class="benefit"><span class="benefit__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"></path><path d="M15 18H9"></path><path d="M19 18h2a1 1 0 0 0 1-1v-3.7a1 1 0 0 0-.2-.6l-3.3-3.7a1 1 0 0 0-.8-.4H14"></path><circle cx="17" cy="18" r="2"></circle><circle cx="7" cy="18" r="2"></circle></svg></span><div><h3 class="benefit__title">Entrega rápida</h3><p class="benefit__text">Seu pedido chega quente, no tempo certo.</p></div></div>
+<div class="benefit"><span class="benefit__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 15 9l7 .6-5.3 4.7 1.7 7L12 17.5 5.6 21.3l1.7-7L2 9.6 9 9z"></path></svg></span><div><h3 class="benefit__title">Ingredientes frescos</h3><p class="benefit__text">Carne selecionada, vegetais crocantes e pão no ponto.</p></div></div>
+<div class="benefit"><span class="benefit__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path><circle cx="12" cy="10" r="3"></circle></svg></span><div><h3 class="benefit__title">Retire na loja</h3><p class="benefit__text">Peça online e retire sem fila no balcão.</p></div></div>
+</div></section>
+
+<section class="section menu" id="cardapio"><div class="container">
+<div class="menu__head"><div><span class="label">Cardápio</span><h2 class="h2">Escolha o seu <span style="color:var(--active)">favorito</span></h2></div><a class="btn btn--dark" href="#contato">Pedir pelo WhatsApp</a></div>
+<div class="products-grid">
+<article class="product-card"><div class="product-card__image">Foto 4:3</div><div class="product-card__body"><span class="badge">Mais pedido</span><h3 class="product-card__title">Classic Burger</h3><p class="product-card__desc">Pão brioche, blend 160g, queijo, alface e tomate.</p><div class="product-card__foot"><span class="product-card__price">R$ 24,90</span><a class="btn" href="#contato">Pedir</a></div></div></article>
+<article class="product-card"><div class="product-card__image">Foto 4:3</div><div class="product-card__body"><h3 class="product-card__title">Cheddar Bacon</h3><p class="product-card__desc">Blend 160g, cheddar cremoso e bacon crocante.</p><div class="product-card__foot"><span class="product-card__price">R$ 29,90</span><a class="btn" href="#contato">Pedir</a></div></div></article>
+<article class="product-card"><div class="product-card__image">Foto 4:3</div><div class="product-card__body"><h3 class="product-card__title">Duplo Smash</h3><p class="product-card__desc">Dois smashs de 90g, queijo duplo e molho da casa.</p><div class="product-card__foot"><span class="product-card__price">R$ 32,90</span><a class="btn" href="#contato">Pedir</a></div></div></article>
+<article class="product-card"><div class="product-card__image">Foto 4:3</div><div class="product-card__body"><h3 class="product-card__title">Chicken Crispy</h3><p class="product-card__desc">Frango empanado, maionese defumada e picles.</p><div class="product-card__foot"><span class="product-card__price">R$ 26,90</span><a class="btn" href="#contato">Pedir</a></div></div></article>
+<article class="product-card"><div class="product-card__image">Foto 4:3</div><div class="product-card__body"><h3 class="product-card__title">Veggie Grill</h3><p class="product-card__desc">Hambúrguer vegetal, queijo, rúcula e tomate seco.</p><div class="product-card__foot"><span class="product-card__price">R$ 27,90</span><a class="btn" href="#contato">Pedir</a></div></div></article>
+<article class="product-card"><div class="product-card__image">Foto 4:3</div><div class="product-card__body"><span class="badge">Da casa</span><h3 class="product-card__title">Burger House Especial</h3><p class="product-card__desc">Blend 200g, queijo prato, cebola caramelizada e ovo.</p><div class="product-card__foot"><span class="product-card__price">R$ 34,90</span><a class="btn" href="#contato">Pedir</a></div></div></article>
+</div></div></section>
+
+<section class="section combos" id="combos"><div class="container">
+<span class="label">Promoções e combos</span><h2 class="h2">Combos que <span style="color:var(--deep)">rendem mais</span></h2>
+<div class="combos__grid">
+<article class="combo"><h3 class="combo__title">Combo Classic</h3><ul class="combo__items"><li>Classic Burger</li><li>Batata média</li><li>Refrigerante 350ml</li></ul><span class="combo__price">R$ 34,90</span><a class="btn" href="#contato">Pedir combo</a></article>
+<article class="combo combo--hot"><span class="badge" style="background:var(--dark);color:#fff">Promoção</span><h3 class="combo__title">Combo Duplo</h3><ul class="combo__items"><li>Duplo Smash</li><li>Batata grande</li><li>Refrigerante 500ml</li></ul><span class="combo__price">R$ 42,90</span><a class="btn btn--dark" href="#contato">Pedir combo</a></article>
+<article class="combo"><h3 class="combo__title">Combo Família</h3><ul class="combo__items"><li>4 burgers à escolha</li><li>2 batatas grandes</li><li>Refrigerante 2L</li></ul><span class="combo__price">R$ 109,90</span><a class="btn" href="#contato">Pedir combo</a></article>
+</div></div></section>
+
+<section class="section reviews" id="avaliacoes"><div class="container">
+<span class="label" style="color:var(--active)">Avaliações</span><h2 class="h2">Quem provou, <span style="color:var(--active)">aprovou</span></h2>
+<div class="reviews__grid">
+<figure class="review" style="margin:0"><div class="review__stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div><blockquote class="review__text" style="margin:12px 0 16px">[Depoimento do cliente — substitua por uma avaliação real]</blockquote><figcaption class="review__name">[Nome do cliente]</figcaption></figure>
+<figure class="review" style="margin:0"><div class="review__stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div><blockquote class="review__text" style="margin:12px 0 16px">[Depoimento do cliente — substitua por uma avaliação real]</blockquote><figcaption class="review__name">[Nome do cliente]</figcaption></figure>
+<figure class="review" style="margin:0"><div class="review__stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div><blockquote class="review__text" style="margin:12px 0 16px">[Depoimento do cliente — substitua por uma avaliação real]</blockquote><figcaption class="review__name">[Nome do cliente]</figcaption></figure>
+</div></div></section>
+
+<section class="section contact" id="contato"><div class="container contact__in">
+<div><span class="label">Contato e localização</span><h2 class="h2">Venha nos <span style="color:var(--dark)">visitar</span></h2>
+<ul class="contact__list"><li><strong>Endereço</strong>[ENDEREÇO DA LOJA]</li><li><strong>Horário</strong>[DIAS E HORÁRIOS]</li><li><strong>WhatsApp</strong>[SEU NÚMERO]</li></ul>
+<p style="margin:28px 0 0"><a class="btn btn--dark" href="#cardapio">Fazer pedido agora</a></p></div>
+<div class="contact__map" role="img" aria-label="Espaço reservado para o mapa">[Mapa da loja]</div>
+</div></section>
+
+<footer class="footer"><div class="container footer__in"><span class="site-header__logo" style="color:#fff">BURGER<span>HOUSE</span></span><span>© 2026 Burger House. Todos os direitos reservados.</span></div></footer>
+</div>
+</body>
+</html>
